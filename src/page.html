@@ -1,0 +1,231 @@
+<title>Dickens and the Cinema</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/*FONTS*/
+/* Layout: a magic-lantern show. Dark lantern scenes alternate with the blue-green paper of Dickens's monthly parts. One scene per screen. */
+:root{color-scheme:dark;
+--night:#0a1315;--night2:#132226;--lamp:#ffdf9c;--milk:#f3ead3;--mist:#a9b9b3;--paper:#a8c2b1;--ink:#10201e;--ox:#4d1119;--ox2:#8d2631;--brass:#c99a4b;
+--display:"Bodoni Moda",Didot,"Times New Roman",serif;--body:"Old Standard TT","Times New Roman",serif;--util:"League Gothic",Impact,sans-serif;
+--s0:clamp(1.12rem,.95rem + .6vw,1.5rem);--s1:clamp(1.4rem,1.1rem + 1vw,2.1rem);--s3:clamp(2.6rem,1.6rem + 4vw,5.4rem)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--milk);font:400 var(--s0)/1.45 var(--body)}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.scene{position:relative;overflow:hidden;display:grid;align-items:center}
+.in{position:relative;z-index:2;width:100%;max-width:1500px;margin:0 auto;padding-block:clamp(4.5rem,10vw,8.5rem);padding-left:max(clamp(16px,5vw,88px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,5vw,88px),env(safe-area-inset-right,0px))}
+.scene{scroll-margin-top:64px}
+h2{font:800 var(--s3)/.98 var(--display);letter-spacing:-.02em;text-wrap:balance}
+h2 i,h1 i{font-weight:500}
+.util{font:400 clamp(1.15rem,1rem + .6vw,1.6rem)/1.1 var(--util);letter-spacing:.07em;text-transform:uppercase}
+.green{background:var(--paper);color:var(--ink)}
+.green :focus-visible{outline-color:var(--ink)}
+/* title */
+#title{background:radial-gradient(90% 90% at 72% 48%,#1b3136,var(--night) 70%)}
+#title canvas,#incoming canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#title .in{display:grid;gap:2.5rem;align-items:center}
+h1{font:900 clamp(3.6rem,9.2vw,10rem)/.86 var(--display);letter-spacing:-.035em}
+h1 small{display:block;font:italic 500 .44em/1 var(--display);letter-spacing:-.01em;margin-bottom:.16em;color:var(--lamp)}
+h1 span{display:block;font:italic 500 .33em/1.12 var(--display);letter-spacing:-.01em;margin-top:.55em}
+.by{margin-top:clamp(1.8rem,4vh,3.2rem);font-style:italic}
+.by b{display:block;font:400 clamp(1.5rem,1.2rem + 1vw,2.3rem)/1.15 var(--util);letter-spacing:.05em;color:var(--lamp);text-transform:uppercase}
+.show{justify-self:center;width:min(100%,600px);min-width:0}
+.disc{position:relative;aspect-ratio:1;max-width:100%;border-radius:50%;overflow:hidden;background:#e9d9b0;box-shadow:0 0 40px #ffdf9c88,0 0 150px #ffcf7a55}
+.disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateX(102%);transition:transform .85s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.disc img.on{transform:none;visibility:visible}.disc img.out{transform:translateX(-102%);visibility:visible}
+.disc:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ffe3a022 35%,#59330a55 78%,#1a0d02cc 100%);mix-blend-mode:multiply}
+.pick{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1.3rem;margin-top:1.4rem}
+.pick button{all:unset;cursor:pointer;padding:.35rem 0;color:var(--mist);font:400 1.2rem/1.1 var(--util);letter-spacing:.06em;border-bottom:2px solid transparent}
+.pick button:hover{color:var(--milk)}.pick button[aria-pressed=true]{color:var(--lamp);border-color:var(--lamp)}
+.pick button:focus-visible{outline:3px solid var(--lamp)}
+/* who */
+.two{display:grid;gap:clamp(2rem,5vw,6rem);align-items:center}
+.oval{justify-self:center;width:min(100%,64vh,480px);position:relative}
+.oval img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:50%;box-shadow:0 0 0 6px var(--paper),0 0 0 8px var(--ink),0 0 0 16px var(--paper),0 0 0 17px var(--ink)}
+.oval figcaption{margin-top:2.2rem;text-align:center;font-style:italic}
+.years{font:800 clamp(1.8rem,3vw,3rem)/1 var(--display);margin:.5rem 0 1.4rem;font-variant-numeric:lining-nums}
+.lead{font-size:var(--s1);line-height:1.3;max-width:30em}
+.two li{padding:.6rem 0;border-top:1px solid #10201e66}
+.two ul{margin-top:1.3rem}
+.key{margin-top:1.6rem;background:var(--ink);color:var(--paper);padding:1.2rem 1.5rem;font-size:var(--s1);line-height:1.28}
+.key b{color:var(--lamp);font-weight:400}
+/* contribution */
+#legacy{background:linear-gradient(#0a1315,#15282c)}
+.line{position:relative;margin:clamp(3.6rem,8vh,5.5rem) 0 clamp(3rem,7vh,4.5rem);height:7.5rem}
+.line .rail{position:absolute;left:0;right:0;top:3.4rem;height:3px;background:#2b4146}
+.seg{position:absolute;top:2.9rem;height:1.1rem}
+.seg.l{left:0;width:27.1%;background:var(--brass)}
+.seg.g{left:27.1%;width:11.7%;background:repeating-linear-gradient(90deg,var(--mist) 0 4px,transparent 4px 10px);top:3.3rem;height:.4rem}
+.seg.c{left:38.8%;right:0;background:linear-gradient(90deg,var(--lamp),#fff2cf);box-shadow:0 0 34px #ffdf9c77}
+.lab{position:absolute;white-space:nowrap;font-size:1.05rem;line-height:1.2}
+.lab b{display:block;font:400 1.9rem/1 var(--util);letter-spacing:.03em}
+.top{bottom:calc(100% - 2.5rem)}.bot{top:4.6rem}
+.reasons{display:grid;gap:2rem clamp(2rem,5vw,5rem);align-items:center}
+.big{font:900 clamp(6rem,13vw,13rem)/.8 var(--display);letter-spacing:-.05em;color:var(--lamp);font-variant-numeric:lining-nums}
+.big+p{margin-top:1.4rem;font-size:var(--s1);line-height:1.25;max-width:16em}
+.reasons li{padding:.75rem 0;border-top:1px solid #a9b9b344}.reasons li:last-child{border-bottom:1px solid #a9b9b344}
+.reasons li b{font:italic 500 1.12em var(--display);color:var(--lamp)}
+/* films */
+#films{background:repeating-linear-gradient(90deg,#0000 0 3vw,#0005 5.4vw,#0000 7.2vw,#ffffff0a 8.4vw,#0000 9.6vw),linear-gradient(var(--ox2),var(--ox) 60%,#2d080d)}
+.bill{display:grid;gap:2.6rem clamp(1.2rem,2.4vw,2.6rem);margin-top:clamp(2rem,5vh,3.4rem)}
+.film{display:grid;grid-template-rows:auto auto 1fr auto;min-width:0}
+.film .pic{aspect-ratio:2/3;max-width:100%;overflow:hidden;border:4px solid var(--brass);outline:1px solid #c99a4b66;outline-offset:5px;background:#1a0508;box-shadow:0 18px 40px #0008}
+.film img{width:100%;height:100%;display:block;object-fit:cover;transition:transform 1.2s}
+.film:hover img{transform:scale(1.06)}
+.film h3{font:800 clamp(1.55rem,2vw,2.2rem)/1.05 var(--display);margin-top:1.5rem;min-height:2.1em;text-wrap:balance}
+.film .util{color:var(--lamp);margin-bottom:.5rem}
+.film p{font-size:clamp(1.08rem,1.25vw,1.3rem);line-height:1.35}
+.film .fact{margin-top:1rem;padding-top:.8rem;border-top:1px solid #ffdf9c77;min-height:6.1em}
+.fact b{display:block;font:400 2.5rem/1 var(--util);color:var(--lamp);letter-spacing:.02em}
+/* box office */
+#money{background:radial-gradient(80% 100% at 0 60%,#22393d,var(--night) 75%)}
+.bars{margin-top:clamp(2.5rem,7vh,4.5rem);display:grid;gap:2.6rem}
+.bars .bl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem 2rem;margin-bottom:.6rem}
+.bars .bl span{font:italic 500 var(--s1) var(--display)}
+.bars .bl b{font:400 clamp(2.4rem,4vw,4.2rem)/1 var(--util);letter-spacing:.02em}
+.bar{height:clamp(52px,10vh,96px);transform-origin:left}
+.b1{width:100%;background:var(--lamp);box-shadow:0 0 70px #ffdf9c55}.b2{width:13.1%;background:var(--brass)}
+.go .bar{animation:grow 1.3s cubic-bezier(.2,.7,.1,1)}@keyframes grow{from{transform:scaleX(.02)}}
+.ratio{margin-top:clamp(2rem,5vh,3.4rem);font-size:var(--s1);max-width:38em;line-height:1.3}.ratio b{color:var(--lamp);font-weight:400}
+/* incoming */
+#incoming{background:linear-gradient(90deg,#071012 30%,#102622)}
+#incoming .poster{justify-self:center;width:min(100%,360px)}.poster img{display:block;width:100%;border:4px solid var(--brass);outline:1px solid #c99a4b66;outline-offset:6px;box-shadow:0 0 90px #dfeee633,0 24px 50px #000a}.poster figcaption{margin-top:1.1rem;text-align:center;color:var(--mist);font-style:italic;font-size:1rem}
+
+#incoming h2 i{display:block;font-size:.6em;margin-top:.25em;color:var(--lamp)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.6rem;margin-top:2rem}
+dt{color:var(--brass)}dd{min-width:0}
+.next{margin-top:2rem;color:var(--mist);max-width:34em}
+/* conclusion */
+.parts{margin-top:clamp(1.8rem,4vh,3rem)}
+.parts li{display:block;padding:.75rem 0;border-top:1px solid #10201e66;font-size:var(--s1);line-height:1.25}
+.parts li:last-child{border-bottom:1px solid #10201e66}
+#conclusion figure img{display:block;width:100%;mix-blend-mode:multiply}
+#conclusion figure{justify-self:center;width:min(100%,480px)}
+/* end */
+#end{background:#050a0b;text-align:center}
+#end .in{display:grid;justify-items:center;gap:2.6rem}
+.iris{display:grid;place-items:center;width:min(100%,560px);aspect-ratio:1;max-width:100%;border-radius:50%;background:radial-gradient(circle,#fff3d0,var(--lamp) 60%,#d9a956 100%);color:#241504;box-shadow:0 0 120px #ffcf7a66;padding:0 clamp(28px,4.5vw,70px);min-height:0}
+.go .iris{animation:iris 1.6s cubic-bezier(.2,.8,.2,1)}@keyframes iris{from{clip-path:circle(12% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+.iris blockquote{font:italic 600 clamp(1.25rem,4.6vw,2.15rem)/1.16 var(--display);text-wrap:balance}
+#end .by{margin:0}
+footer{background:#050a0b;color:var(--mist);font-size:1rem;line-height:1.5}
+footer .in{padding-block:1rem 6rem;display:grid;gap:.6rem;max-width:1100px}
+/* arrows */
+.down{position:absolute;z-index:3;left:50%;bottom:1.2rem;transform:translateX(-50%);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid #ffdf9c66;color:var(--lamp);text-decoration:none;font-size:1.4rem;animation:bob 2.2s ease-in-out infinite}
+.down:hover{background:#ffdf9c1f}@keyframes bob{50%{transform:translate(-50%,6px)}}
+.up{position:fixed;z-index:25;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--lamp);color:#241504;text-decoration:none;font-size:1.5rem;box-shadow:0 6px 24px #0007;transition:transform .2s}
+.up:hover{transform:translateY(-3px)}
+@media(max-width:959px){.down{display:none}}
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:#050a0bee}
+.top-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:#050a0bee;backdrop-filter:blur(8px);border-bottom:1px solid #ffdf9c22}
+.top-bar .wrap{max-width:1500px;margin:0 auto;display:flex;align-items:center;gap:1.5rem;height:60px;padding-left:max(clamp(16px,5vw,88px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,5vw,88px),env(safe-area-inset-right,0px))}
+.brand{font:italic 600 1.35rem/1 var(--display);text-decoration:none;white-space:nowrap;color:var(--milk)}.brand b{font-style:normal;color:var(--lamp)}
+.top-bar nav{margin-left:auto;display:flex;gap:1.4rem;overflow-x:auto;scrollbar-width:none;min-width:0}
+.top-bar nav a{font:400 1.12rem/1 var(--util);letter-spacing:.07em;text-transform:uppercase;text-decoration:none;color:var(--mist);white-space:nowrap;padding:.4rem 0;border-bottom:2px solid transparent}
+.top-bar nav a:hover{color:var(--milk)}.top-bar nav a.on{color:var(--lamp);border-color:var(--lamp)}
+/* hero cta + numbers */
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.4rem;font:400 1.25rem/1 var(--util);letter-spacing:.07em;text-transform:uppercase;text-decoration:none;border:2px solid var(--lamp);transition:background .25s,color .25s}
+.btn.fill{background:var(--lamp);color:#241504}.btn.fill:hover{background:#fff0c8}
+.btn.outline{color:var(--lamp)}.btn.outline:hover{background:#ffdf9c1f}
+.stats{background:var(--lamp);color:#241504}
+.stats ul{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding-block:2rem;padding-left:max(clamp(16px,5vw,88px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,5vw,88px),env(safe-area-inset-right,0px))}
+.stats li{padding:0 1.4rem;border-left:1px solid #24150433;min-width:0}.stats li:first-child{border:0;padding-left:0}
+.stats b{display:block;font:800 clamp(2rem,3.4vw,3.2rem)/1 var(--display);font-optical-sizing:none;font-variation-settings:"opsz" 22;font-variant-numeric:lining-nums}
+.stats span{display:block;margin-top:.4rem;font-size:1rem;line-height:1.3}
+@media(max-width:760px){.stats ul{grid-template-columns:1fr 1fr;gap:1.6rem 0}.stats li:nth-child(3){border:0;padding-left:0}.top-bar nav a.opt{display:none}}
+@media(max-width:480px){.top-bar nav a[href="#incoming"]{display:none}}
+footer .credits{font:400 1.3rem/1.2 var(--util);letter-spacing:.06em;text-transform:uppercase;color:var(--lamp)}
+@media(min-width:960px){#title .in{grid-template-columns:1.05fr 1fr}.two{grid-template-columns:1fr 1.35fr}.two.rev{grid-template-columns:1.3fr 1fr}.reasons{grid-template-columns:1fr 1.35fr}.bill{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:560px) and (max-width:959px){.bill{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.lab{font-size:.9rem;white-space:normal;max-width:8em}.lab b{font-size:1.5rem}.film h3,.film .fact{min-height:0}.lab.hide{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+h1,h2,.years,.big,.film h3{font-optical-sizing:none;font-variation-settings:"opsz" 22}
+.bl span,.reasons b,.iris blockquote{font-optical-sizing:none;font-variation-settings:"opsz" 14}
+@media(min-width:960px){.line{margin:clamp(2.4rem,6vh,5rem) 0 clamp(.8rem,4vh,3.5rem)}.reasons li{padding:.5rem 0}.parts li{padding:.5rem 0}.film .fact{margin-top:.6rem;padding-top:.6rem}.iris{width:min(100%,560px)}#end .in{gap:1.6rem}.oval figcaption{margin-top:1.8rem}.key{margin-top:1.1rem;padding:1rem 1.4rem}.oval{width:min(100%,460px)}}
+#conclusion figure{-webkit-mask:radial-gradient(closest-side,#000 80%,#0000 100%);mask:radial-gradient(closest-side,#000 80%,#0000 100%)}
+</style>
+
+<header class="top-bar"><div class="wrap"><a class="brand" href="#title">Dickens <b>&amp;</b> Cinema</a><nav aria-label="Sections"><a href="#who">Dickens</a><a class="opt" href="#legacy">Legacy</a><a href="#films">Films</a><a class="opt" href="#money">Box office</a><a href="#incoming">New</a><a class="opt" href="#conclusion">Conclusion</a></nav></div></header>
+<main>
+<section class="scene" id="title"><canvas aria-hidden="true"></canvas><a class="down" href="#who" aria-label="Scroll to the first section">↓</a><div class="in">
+ <div><h1><small>Charles</small>Dickens<span>and his contribution to cinema</span></h1>
+ <p class="by">Presented by<b>Alessio Ferrari &amp; Davide Cesari</b></p>
+ <div class="cta"><a class="btn fill" href="#films">See the films →</a><a class="btn outline" href="#who">Meet Dickens</a></div></div>
+ <div class="show"><div class="disc" id="disc">
+ <img class="on" src="{{marley}}" alt="Marley's ghost appears to Scrooge by candlelight"><img src="{{more}}" alt="Oliver Twist asks for more"><img src="{{pip}}" alt="Pip meets Magwitch in the churchyard"><img src="{{present}}" alt="Scrooge meets the Ghost of Christmas Present"></div>
+ <div class="pick" id="pick"><button aria-pressed="true">Marley's Ghost</button><button aria-pressed="false">Oliver Asks for More</button><button aria-pressed="false">Pip in the Churchyard</button><button aria-pressed="false">Scrooge's Third Visitor</button></div></div>
+</div></section>
+
+<section class="stats" aria-label="Key numbers"><ul><li><b>1812–1870</b><span>Life of Charles Dickens</span></li><li><b>200+</b><span>Film, television and stage adaptations</span></li><li><b>$325.3M</b><span>Worldwide box office of A Christmas Carol (2009)</span></li><li><b>8 million</b><span>UK viewers of the first episode of Oliver Twist (BBC, 2007)</span></li></ul></section>
+
+<section class="scene green" id="who"><div class="in two">
+ <figure class="oval"><img src="{{dickens}}" alt="Photograph of Charles Dickens seated in a carved chair"><figcaption>Photographed by J. Gurney &amp; Son</figcaption></figure>
+ <div><h2>Who was <i>Charles Dickens?</i></h2><p class="years">1812–1870</p>
+ <p class="lead">English novelist and social critic, one of the most important writers of the Victorian era.</p>
+ <ul><li>He wrote about poverty, social inequality and childhood.</li><li>Famous works include <i>Oliver Twist</i>, <i>David Copperfield</i> and <i>A Christmas Carol</i>.</li></ul>
+ <p class="key"><b>His difficult childhood</b> influenced his writing and inspired him to describe the problems of poor people.</p></div>
+</div></section>
+
+<section class="scene" id="legacy"><div class="in">
+ <h2>He never saw a film. <i>He inspired hundreds.</i></h2>
+ <div class="line" role="img" aria-label="Timeline to scale from 1812 to 2026. Dickens lives 1812 to 1870. Cinema begins in 1895, 25 years after his death.">
+ <div class="rail"></div><div class="seg l"></div><div class="seg g"></div><div class="seg c"></div>
+ <p class="lab top" style="left:0"><b>1812</b>Dickens is born</p><p class="lab bot" style="left:27.1%;transform:translateX(-100%);text-align:right;padding-right:.4rem"><b>1870</b>He dies</p><p class="lab bot" style="left:38.8%"><b>1895</b>Lumière's first public film show</p><p class="lab top" style="right:0;text-align:right"><b>Today</b>Still on screen</p><p class="lab top hide" style="left:33%;transform:translateX(-50%);text-align:center"><b>25 years</b>without cinema</p></div>
+ <div class="reasons"><div><p class="big">200+</p><p>film, television and stage productions adapted from his stories</p></div>
+ <ul><li><b>Built for drama.</b> His novels contain dramatic events, suspense and memorable characters.</li><li><b>Universal themes.</b> Love, poverty, justice and kindness.</li><li><b>Still a source.</b> His works continue to inspire modern directors and screenwriters.</li><li><b>Still loved.</b> His stories are popular with audiences more than 150 years after his death.</li></ul></div>
+</div></section>
+
+<section class="scene" id="films"><div class="in"><h2>Four famous <i>adaptations</i></h2>
+ <div class="bill">
+ <article class="film"><div class="pic"><img src="{{p-ge}}" alt="Poster of Great Expectations (1946)"></div><div><h3>Great Expectations</h3><p class="util">1946, David Lean</p></div><p>A poor orphan named Pip dreams of becoming a gentleman.</p><p class="fact"><b>Acclaimed</b>One of the most acclaimed Dickens film adaptations</p></article>
+ <article class="film"><div class="pic"><img src="{{p-ot05}}" alt="Poster of Oliver Twist (2005)"></div><div><h3>Oliver Twist</h3><p class="util">2005, Roman Polanski</p></div><p>An orphan boy struggles to survive in the streets of London.</p><p class="fact"><b>$42.6 million</b>Worldwide box office</p></article>
+ <article class="film"><div class="pic"><img src="{{p-ot07}}" alt="Cast of the BBC series Oliver Twist (2007)" style="object-position:57% 50%"></div><div><h3>Oliver Twist</h3><p class="util">2007, BBC television</p></div><p>A television adaptation of Dickens's novel.</p><p class="fact"><b>8 million</b>Approximate UK viewers of the first episode</p></article>
+ <article class="film"><div class="pic"><img src="{{p-cc09}}" alt="Poster of A Christmas Carol (2009)"></div><div><h3>A Christmas Carol</h3><p class="util">2009, Robert Zemeckis</p></div><p>Scrooge, played by Jim Carrey, learns generosity after being visited by three ghosts.</p><p class="fact"><b>$325.3 million</b>Worldwide box office</p></article>
+ </div></div></section>
+
+<section class="scene" id="money"><div class="in"><h2>Scrooge earned <i>seven times as much</i></h2>
+ <div class="bars"><div><div class="bl"><span>A Christmas Carol, 2009</span><b>$325.3 million</b></div><div class="bar b1"></div></div><div><div class="bl"><span>Oliver Twist, 2005</span><b>$42.6 million</b></div><div class="bar b2"></div></div></div>
+ <p class="ratio">Worldwide box office. <i>A Christmas Carol</i> earned <b>more than seven times</b> as much as <i>Oliver Twist</i>.</p></div></section>
+
+<section class="scene" id="incoming"><canvas aria-hidden="true"></canvas><div class="in two rev">
+ <div><p class="util" style="color:var(--brass);margin-bottom:1rem">The newest adaptation</p><h2>Ebenezer <i>A Christmas Carol</i></h2>
+ <dl><dt class="util">Director</dt><dd>Ti West</dd><dt class="util">Scrooge</dt><dd>Johnny Depp</dd><dt class="util">Marley</dt><dd>Ian McKellen</dd><dt class="util">Studio</dt><dd>Paramount Pictures</dd><dt class="util">Release</dt><dd>13 November 2026</dd></dl>
+ <p class="next">Another version is in development: Robert Eggers is writing and directing <i>A Christmas Carol</i> for Warner Bros.</p></div>
+ <figure class="poster"><img src="{{p-eb}}" alt="Poster of Ebenezer (2026)"><figcaption>Official poster</figcaption></figure>
+</div></section>
+
+<section class="scene green" id="conclusion"><div class="in two rev"><div><h2>A legacy <i>in two arts</i></h2>
+ <ul class="parts"><li>Dickens left an important legacy in both literature and cinema.</li><li>His stories have inspired generations of filmmakers.</li><li>His characters and themes are still relevant today.</li><li>His novels became successful films and television adaptations.</li><li>Cinema has helped introduce his stories to new generations.</li></ul></div>
+ <figure><img src="{{fezziwig}}" alt="Mr Fezziwig's Ball, illustration by John Leech"></figure></div></section>
+
+<section class="scene" id="end"><div class="in"><div class="iris"><blockquote>“Charles Dickens may have lived in the 19th century, but his stories continue to live on through cinema.”</blockquote></div><p class="by">A presentation by<b>Alessio Ferrari &amp; Davide Cesari</b></p></div></section>
+</main>
+<a class="up" id="up" href="#title" aria-label="Back to top" hidden>↑</a>
+<footer><div class="in"><p class="credits">Alessio Ferrari &amp; Davide Cesari</p><p>Figures: Box Office Mojo, Rotten Tomatoes, The Guardian. Film list: <a href="https://www.imdb.com/it/list/ls569937503/">IMDb</a>. New releases: Paramount, Playbill, TheWrap.</p><p>Illustrations: John Leech (A Christmas Carol) and George Cruikshank (Oliver Twist), with Great Expectations engravings, from Project Gutenberg. Photograph: The Metropolitan Museum of Art. All public domain. Film posters belong to their studios, via Wikipedia; used for a school presentation.</p></div></footer>
+<script>
+(()=>{const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sc=[...document.querySelectorAll('.scene')],links=[...document.querySelectorAll('.top-bar nav a')];
+addEventListener('scroll',()=>{$('up').hidden=scrollY<innerHeight*.8;let b='';sc.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)b=s.id});links.forEach(a=>a.classList.toggle('on',a.hash==='#'+b))},{passive:true});
+const vis=new Set();const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){vis.add(e.target.id);e.target.classList.add('go')}else{vis.delete(e.target.id);e.target.classList.remove('go')}}),{threshold:.25});sc.forEach(s=>io.observe(s));
+/* lantern slides */
+const im=[...$('disc').children],bt=[...$('pick').children];let k=0,auto=!still;
+const slide=n=>{if(n===k)return;im.forEach(x=>x.classList.remove('out'));im[k].classList.replace('on','out');im[n].classList.add('on');k=n;bt.forEach((b,i)=>b.setAttribute('aria-pressed',i===k))};
+bt.forEach((b,i)=>b.onclick=()=>{auto=false;slide(i)});setInterval(()=>{if(auto&&vis.has('title'))slide((k+1)%im.length)},6000);
+/* beam + dust, snow */
+const mk=(id,n)=>{const s=$(id),c=s.querySelector('canvas'),x=c.getContext('2d');const p=Array.from({length:n},()=>({x:Math.random(),y:Math.random(),r:.5+Math.random()*1.7,v:.2+Math.random()*.8,a:Math.random()*6.3}));
+ return{s,c,x,p,id}};
+const A=mk('title',230),B=mk('incoming',170);
+const size=o=>{const d=Math.min(devicePixelRatio||1,2);o.w=o.s.clientWidth;o.h=o.s.clientHeight;o.c.width=o.w*d;o.c.height=o.h*d;o.x.setTransform(d,0,0,d,0,0)};
+const drawA=t=>{const{x,w,h,s,p}=A;x.clearRect(0,0,w,h);const r=s.getBoundingClientRect(),q=$('disc').getBoundingClientRect(),cx=q.left-r.left+q.width/2,cy=q.top-r.top+q.height/2,R=q.width/2;
+ const sx=w>960?-60:w*.1,sy=w>960?h*1.02:-40;const a=Math.atan2(cy-sy,cx-sx),D=Math.hypot(cx-sx,cy-sy),o=Math.asin(Math.min(.95,R/D)),L=Math.sqrt(Math.max(1,D*D-R*R));
+ x.save();x.beginPath();x.moveTo(sx,sy);x.lineTo(sx+Math.cos(a-o)*L,sy+Math.sin(a-o)*L);x.lineTo(sx+Math.cos(a+o)*L,sy+Math.sin(a+o)*L);x.closePath();
+ const g=x.createLinearGradient(sx,sy,cx,cy),f=still?1:.94+.06*Math.sin(t/190)*Math.sin(t/73);g.addColorStop(0,`rgba(255,223,156,${.36*f})`);g.addColorStop(1,`rgba(255,223,156,${.07*f})`);x.fillStyle=g;x.fill();x.clip();
+ x.fillStyle='#fff0c8';p.forEach(d=>{if(!still){d.x=(d.x+d.v*.00035)%1;d.y=(d.y-d.v*.00012+1)%1}x.globalAlpha=.15+.4*Math.abs(Math.sin(d.a+t/1600));x.beginPath();x.arc(d.x*w,d.y*h,d.r,0,7);x.fill()});x.restore()};
+const drawB=t=>{const{x,w,h,p}=B;x.clearRect(0,0,w,h);x.fillStyle='#dfeee6';p.forEach(d=>{if(!still){d.y+=d.v*.0011;d.x+=Math.sin(t/1800+d.a)*.0003;if(d.y>1){d.y=0;d.x=Math.random()}}x.globalAlpha=.12+d.v*.4;x.beginPath();x.arc(d.x*w,d.y*h,d.r,0,7);x.fill()});x.globalAlpha=1};
+const all=()=>{size(A);size(B);drawA(0);drawB(0)};all();new ResizeObserver(all).observe(document.querySelector('main'));
+if(!still){const f=t=>{if(vis.has('title'))drawA(t);if(vis.has('incoming'))drawB(t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+})();
+</script>
